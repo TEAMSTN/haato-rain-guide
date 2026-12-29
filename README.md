@@ -1,8 +1,8 @@
-# 하토 레인 사용 안내
+# 스테나 제품 사용 안내
 
-하토 레인 1L, 2L 고객용 사용 안내 사이트입니다.
+https://guide.stena.co.kr
 
-- `index.html` 화면과 내용 전체
-- `haato-rain.webp` 제품 사진, `og.png` 카카오톡 미리보기 이미지
+- `rain/` 하토 레인 1L, 2L 사용 안내 (https://guide.stena.co.kr/rain/)
+- `index.html` 첫 주소로 들어오면 하토 레인으로 보내는 페이지. 제품이 늘면 제품 고르는 화면으로 바꿉니다.
 
-내용은 `index.html`의 `Q`(궁금한 점), `START`(처음 쓰기), `CLEAN`(세척)에서 고칩니다.
+내용은 `rain/index.html`의 `Q`(궁금한 점), `START`(처음 쓰기), `CLEAN`(세척)에서 고칩니다.
