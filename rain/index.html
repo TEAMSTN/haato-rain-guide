@@ -45,6 +45,8 @@ footer{margin-top:76px;border-top:1px solid var(--line);padding:22px 0 46px;font
 .film{margin:0;max-width:640px}.film video{display:block;width:100%;height:auto;aspect-ratio:5/4;border-radius:6px;background:#3a3a3b;cursor:pointer}.fb{display:flex;gap:8px;margin-top:10px}.fb button{border:1px solid #c9ccd2;border-radius:6px;padding:8px 14px;font-size:16px;line-height:1.4;font-weight:500}.fb button:first-child{flex:1;border-color:var(--ink);font-weight:600}.fb button:hover{border-color:var(--ink)}.film figcaption{margin-top:10px;font-size:15px;line-height:1.5;color:var(--sub)}.how .film{margin-top:18px}.how .ph,.an .ph,.wd .ph,.pp .ph{border-radius:6px}
 @media(max-width:420px){.hero{padding-top:28px}.see{padding:0 13px;gap:8px}}
 .how .must{margin-top:10px;color:var(--ink);font-weight:600}
+img.ph{display:block;width:100%;height:auto;border-radius:6px}.how>li>picture .ph,.an>picture .ph{max-width:340px}.how>li>picture{display:block;margin-top:18px}@media(min-width:800px){.three img.ph{max-width:220px;margin-bottom:14px}}
+.air{margin-bottom:16px;color:#4d5058}
 </style></head><body>
 <header><div class="w"><a href="#home" aria-label="처음으로"><img src="logo.png" alt="STENA"></a><nav aria-label="메뉴"><a href="#home">궁금한 점</a><a href="#start">처음 쓰기</a><a href="#clean">세척</a></nav></div></header>
 <main class="w" tabindex="-1"></main>
@@ -72,13 +74,15 @@ const tip=(x,y,a)=>`<path transform="translate(${x} ${y}) rotate(${a})" d="M-8-7
 const num=(x,y,n)=>`<circle cx="${x}" cy="${y}" r="10.5" fill="${C.b}" stroke="#fff" stroke-width="1.5"/><text x="${x}" y="${y+5}" text-anchor="middle" style="font-size:14px;font-weight:600;fill:#fff">${n}</text>`;
 const up='M296 246H326Q361 248 361 218V118Q361 88 330 88';
 const legend=(l,c='')=>`<ol class="lg ${c}">${l.map((t,i)=>`<li><i>${i+1}</i><span>${t}</span></li>`).join('')}</ol>`;
-const film=`<figure class="film"><video muted playsinline loop preload="none" poster="poster.webp" width="1080" height="864" aria-label="하토 레인이 작동하는 원리. 물을 MAX선 이하로 담고, 실리콘 캡을 열고, 뚜껑을 닫아 켜면 진동자가 미스트를 만들고 바람이 손잡이를 지나 미스트를 밖으로 밀어내는 25초 영상"><source src="film.mp4" type="video/mp4"></video><div class="fb"><button type="button" data-v="s">소리 켜고 처음부터 보기</button><button type="button" data-v="p">멈추기</button></div><figcaption>영상 속 제품은 1L입니다.</figcaption></figure>`;
+const reel=(f,p,l,c)=>`<figure class="film"><video muted playsinline loop preload="none" poster="${p}" width="1080" height="864" aria-label="${l}"><source src="${f}" type="video/mp4"></video><div class="fb"><button type="button" data-v="s">소리 켜고 처음부터 보기</button><button type="button" data-v="p">멈추기</button></div><figcaption>${c}</figcaption></figure>`;
+const film=reel('film.mp4','poster.webp','하토 레인이 작동하는 원리. 물을 MAX선 이하로 담고, 실리콘 캡을 열고, 뚜껑을 닫아 켜면 진동자가 미스트를 만들고 바람이 손잡이를 지나 미스트를 밖으로 밀어내는 25초 영상','영상 속 제품은 1L입니다.');
+const grip=reel('grip.mp4','grip.webp','손잡이를 빼고 끼우는 31초 영상. 윗부분을 누르며 바깥으로 당겨 빼고, 위아래 고리와 자석, 바람이 지나는 길을 보여준 뒤, 아래쪽 고리부터 끼우고 위쪽을 밀어 장착합니다','영상 속 제품은 1L입니다.');
 const wShut=pic('shut','캡을 닫았을 때. 바람이 캡에 막혀 미스트가 수조 안에 머뭅니다',400,320,`<circle cx="299" cy="68" r="14" fill="#111214" stroke="#fff" stroke-width="1.5"/><path d="M293.4 62.6l11 11m0-11-11 11" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>`);
 const airway=`<div class="wd">${film}<h4>닫으면, 바람길이 막힙니다</h4>${wShut}<p>미스트는 만들어지지만 밀어낼 바람이 없어 수조 안에 머뭅니다. 미스트가 안 나오면 고장으로 생각하기 전에 캡부터 열어 보세요.</p></div>`;
 const F={
 wind:airway,capw:cO+`<div class="wd">${film}</div>`,
 inside:`${pic('in','안쪽 모습. 번호 순서대로 분무구, 뚜껑, 실리콘 캡, MAX선, 진동자, 팬, 바닥 통풍구, 손잡이 속 바람길',400,320,[[92, 46], [197, 44], [285, 76], [123, 113], [210, 187], [251, 223], [257, 273], [369, 155]].map((p,i)=>num(...p,i+1)).join(''))}${legend(['분무구','뚜껑','실리콘 캡','MAX선','진동자','팬','바닥 통풍구','손잡이 속 바람길'],'two2')}`,
-cap:cO,dir:dO,
+cap:cO,dir:dO,grip:`<div class="wd">${grip}</div>`,
 dir2:two([dO,'파란 두 곳 중 한 곳'],[dX,'그 사이는 튈 수 있어요']),
 capx:two([cC,'씻을 때는 닫기'],[cO,'다 씻으면 열기']),
 caps:two([cO,'켤 때는 열기'],[cC,'씻거나 옮길 때는 닫기']),
@@ -110,9 +114,10 @@ const Q=[
 {i:'smell',c:2,t:'냄새가 나요',k:'악취 이상한 냄새 비린내 물때',l:'수조를 헹구고 새 물로 갈아 주세요.',s:['남은 물을 버려 주세요.','실리콘 캡을 닫고 상온의 물로 수조를 헹궈 주세요.','실리콘 캡을 열고 깨끗한 새 물을 채워 주세요.'],w:'물은 매일 갈아 주세요. 타는 냄새라면 코드를 바로 뽑고 구매하신 곳에 문의해 주세요.',go:['clean','세척하는 방법 보기']},
 {i:'white',c:3,t:'하얀 자국이 생겼어요',k:'백화 미네랄 석회 얼룩 물때 가루 구연산',l:'물속 미네랄이 묻어 생기는 자연스러운 자국입니다.',s:['물에 적신 키친타월에 구연산을 살짝 묻혀 닦아 주세요.','마른 천으로 물기를 닦아 주세요.'],w:'수돗물, 생수, 정수기 물 모두 생길 수 있습니다. 뚜껑은 물에 담그지 마세요.'},
 {i:'brown',c:3,t:'한 번 썼는데 수조 테두리가 갈색이에요',k:'녹 갈색 자국 불량 변색 새제품 얼룩',l:'제품 확인이 필요합니다.',w:'자국이 보이게 사진을 찍어 구매하신 곳에 알려 주세요.'},
-{i:'cap',c:3,t:'실리콘 캡이 안 닫히거나 빠졌어요',k:'마개 고무 분리 빠짐 끼우기 연결부',l:'캡의 연결부를 제자리에 넣으면 다시 닫힙니다.',s:['손잡이 커버를 바깥으로 당겨 떼어 주세요. 자석으로 붙어 있습니다.','안쪽에 보이는 캡 연결부를 핀셋으로 끝까지 당겨 주세요.','커버를 다시 붙이고, 캡은 연결부가 있는 왼쪽부터 끼워 주세요.'],w:'열고 닫다 보면 연결부가 조금 밀려나올 수 있으며 불량이 아닙니다. 캡이 닫히지 않는 동안에는 수조를 물로 씻지 마세요.',e:1},
+{i:'cap',c:3,t:'실리콘 캡이 안 닫히거나 빠졌어요',k:'마개 고무 분리 빠짐 끼우기 연결부',l:'캡의 연결부를 제자리에 넣으면 다시 닫힙니다.',s:['손잡이 커버를 바깥으로 당겨 떼어 주세요. 자석으로 붙어 있습니다.','안쪽에 보이는 캡 연결부를 핀셋으로 끝까지 당겨 주세요.','커버를 다시 붙이고, 캡은 연결부가 있는 왼쪽부터 끼워 주세요.'],w:'열고 닫다 보면 연결부가 조금 밀려나올 수 있으며 불량이 아닙니다. 캡이 닫히지 않는 동안에는 수조를 물로 씻지 마세요.',go:['grip','손잡이를 빼고 끼우는 영상 보기'],e:1},
 {i:'lid',c:3,t:'뚜껑이 잘 안 열려요',k:'오프너 꽉 끼임 뚜껑 열기',l:'분무구에 손가락을 넣어 가볍게 들어 올려 주세요.',f:'pslot',w:'넘어져도 쉽게 열리지 않도록 밀착되게 만들어 조금 꽉 낄 수 있습니다. 전용 오프너가 들어 있다면 사용해 주세요.'},
-{i:'handle',c:3,t:'손잡이 커버가 들떠 있어요',k:'손잡이 분리 빠짐 벌어짐',l:'고르게 눌러 붙여 주세요. 불량이 아닙니다.',w:'안쪽까지 닦을 수 있도록 떼었다 붙이는 부품입니다. 누르는 힘에 따라 붙는 정도가 달라질 수 있습니다.'},
+{i:'grip',c:3,t:'손잡이는 어떻게 빼고 끼우나요?',k:'손잡이 분리 빼는 법 탈부착 결합 커버 자석 고리 끼우기 조립 바람길 청소 닦기 안쪽',l:'윗부분을 누르면서 바깥쪽으로 당기면 빠집니다.',f:'grip',s:['뺄 때는 손잡이 윗부분을 엄지로 누르면서 바깥쪽으로 당겨 주세요.','끼울 때는 아래쪽 고리를 먼저 밀어 넣어 주세요.','위쪽을 밀면 쉽게 장착됩니다.'],w:'손잡이 속은 바람이 지나는 길입니다. 깨끗하게 쓰고 싶으시면 손잡이를 빼고 한 번씩 닦아 주세요.'},
+{i:'handle',c:3,t:'손잡이 커버가 들떠 있어요',k:'손잡이 분리 빠짐 벌어짐',l:'고르게 눌러 붙여 주세요. 불량이 아닙니다.',w:'안쪽까지 닦을 수 있도록 떼었다 붙이는 부품입니다. 누르는 힘에 따라 붙는 정도가 달라질 수 있습니다.',go:['grip','손잡이를 빼고 끼우는 영상 보기']},
 {i:'finish',c:3,t:'수조 광택이나 부품 색이 조금 달라요',k:'무광 유광 스텐 헤어라인 색상 톤 차이 이색 베이지',l:'만드는 과정에서 생기는 정상적인 차이입니다.',w:'스테인리스 수조는 유광이나 무광으로 나올 수 있고, 소재와 성능은 같습니다. 겉면도 부품마다 따로 색을 입혀 색감이 조금 다르게 보일 수 있습니다.'},
 {i:'water',c:4,t:'어떤 물을 넣어야 하나요?',k:'수돗물 정수기 생수 차가운 뜨거운 물 온도 매일',l:'상온의 깨끗한 물이면 모두 됩니다.',w:'수돗물, 정수기 물, 생수를 쓸 수 있습니다. 매일 새 물로 갈아 주세요. 뜨거운 물은 고장의 원인이 되니 넣지 마세요.'},
 {i:'oil',c:4,t:'아로마 오일을 넣어도 되나요?',k:'향 에센셜 디퓨저 살균제 식초 첨가제',l:'아니요, 물만 넣어 주세요.',w:'오일, 향료, 살균제 같은 첨가물은 수조와 제품을 손상시킬 수 있습니다.'},
@@ -155,7 +160,7 @@ home:()=>`<div class="hero hd"><div><h1>하토 레인<br>사용 안내</h1><p cl
 <section id="qs"><h2 id="qh" aria-live="polite">궁금한 점</h2><div class="qa" style="margin-top:18px"><div class="cat" role="group" aria-label="종류">${CT.map((t,i)=>`<button data-c="${i}">${t}</button>`).join('')}</div><div id="ls"></div></div></section>
 <section class="hd"><h2>부품 이름</h2><div class="pp">${F.pparts}<div><h3>안쪽 모습</h3>${F.inside}</div></div></section>`,
 start:()=>`<div class="pg g"><div class="l"><h1>처음 쓰기</h1><p class="sub">이 순서대로 하시면 됩니다.</p>${vid}</div><div>${how(START)}${no(['아로마 오일, 향료, 살균제를 넣지 마세요.','뜨거운 물을 넣지 마세요.','분무구로 물을 붓지 마세요.','다른 충전기를 쓰지 마세요.','작동 중에는 수조 안의 물을 만지지 마세요.','남은 물을 마시거나 동물, 식물에 주지 마세요.'])}<a class="btn" href="#clean">세척하는 방법 보기</a></div></div>`,
-clean:()=>`<div class="pg g"><div class="l"><h1>세척하기</h1><p class="sub">세제 없이 물로만 헹구면 됩니다. 매일 물을 갈 때 함께 해 주세요.</p></div><div>${how(CLEAN)}<h3 class="t">이럴 때는</h3><dl><div><dt>하얀 자국</dt><dd>젖은 키친타월에 구연산을 살짝 묻혀 닦아 주세요.</dd></div><div><dt>겉면 얼룩</dt><dd>물티슈나 알코올 스왑으로 닦아 주세요.</dd></div><div><dt>오래 안 쓸 때</dt><dd>물을 비우고 완전히 말린 뒤, 코드를 뽑아 보관해 주세요.</dd></div></dl>${no(['식기세척기에 넣지 마세요.','본체를 물에 담그거나 겉면에 물을 붓지 마세요.','뜨거운 물, 세제, 살균 세정제, 철 수세미를 쓰지 마세요.'])}<a class="btn" href="#home">궁금한 점 찾아보기</a></div></div>`};
+clean:()=>`<div class="pg g"><div class="l"><h1>세척하기</h1><p class="sub">세제 없이 물로만 헹구면 됩니다. 매일 물을 갈 때 함께 해 주세요.</p></div><div>${how(CLEAN)}<h3 class="t">손잡이 속 바람길 닦기</h3><p class="air">바람이 지나는 길도 깨끗하게 쓰고 싶으시면, 손잡이를 빼고 한 번씩 닦아 주세요.</p>${grip}<h3 class="t">이럴 때는</h3><dl><div><dt>하얀 자국</dt><dd>젖은 키친타월에 구연산을 살짝 묻혀 닦아 주세요.</dd></div><div><dt>겉면 얼룩</dt><dd>물티슈나 알코올 스왑으로 닦아 주세요.</dd></div><div><dt>오래 안 쓸 때</dt><dd>물을 비우고 완전히 말린 뒤, 코드를 뽑아 보관해 주세요.</dd></div></dl>${no(['식기세척기에 넣지 마세요.','본체를 물에 담그거나 겉면에 물을 붓지 마세요.','뜨거운 물, 세제, 살균 세정제, 철 수세미를 쓰지 마세요.'])}<a class="btn" href="#home">궁금한 점 찾아보기</a></div></div>`};
 let view='';
 function route(first){const h=location.hash.slice(1),q=Q.find(q=>q.i===h),v=V[h]?h:'home';
  if(q){cat=q.c;term=''}
