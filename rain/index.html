@@ -41,13 +41,17 @@ footer{margin-top:76px;border-top:1px solid var(--line);padding:22px 0 46px;font
 .three{grid-template-columns:repeat(3,1fr);gap:40px}.three li{display:block}.three svg{max-width:220px;margin-bottom:14px}.qa{display:grid;grid-template-columns:200px minmax(0,1fr);gap:56px;align-items:start}.cat{flex-direction:column;margin:0;padding:0;position:sticky;top:104px;gap:0}.cat button{border:0;text-align:left;padding:7px 0;color:var(--sub)}.cat .on{background:none;color:var(--ink)}.qa.s{display:block}#ls details:first-of-type summary{padding-top:6px}
 .pp{grid-template-columns:1fr 1fr;gap:64px;align-items:center}.pg.g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:72px;padding-top:56px;align-items:start}.pg.g .l{position:sticky;top:124px}.how{margin-top:0}.how li:first-child{padding-top:0}.how li:first-child::before{top:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.see{display:inline-flex;align-items:center;gap:9px;margin-top:18px;min-height:46px;padding:0 17px;border-radius:6px;background:var(--blue);color:#fff;font-size:16px;font-weight:600;text-decoration:none}.see:hover{background:var(--deep)}
+.film{margin:0;max-width:640px}.film video{display:block;width:100%;height:auto;aspect-ratio:5/4;border-radius:6px;background:#3a3a3b;cursor:pointer}.fb{display:flex;gap:8px;margin-top:10px}.fb button{border:1px solid #c9ccd2;border-radius:6px;padding:8px 14px;font-size:16px;line-height:1.4;font-weight:500}.fb button:first-child{flex:1;border-color:var(--ink);font-weight:600}.fb button:hover{border-color:var(--ink)}.film figcaption{margin-top:10px;font-size:15px;line-height:1.5;color:var(--sub)}.how .film{margin-top:18px}.how .ph,.an .ph,.wd .ph,.pp .ph{border-radius:6px}
+@media(max-width:420px){.hero{padding-top:28px}.see{padding:0 13px;gap:8px}}
+.how .must{margin-top:10px;color:var(--ink);font-weight:600}
 </style></head><body>
 <header><div class="w"><a href="#home" aria-label="처음으로"><img src="logo.png" alt="STENA"></a><nav aria-label="메뉴"><a href="#home">궁금한 점</a><a href="#start">처음 쓰기</a><a href="#clean">세척</a></nav></div></header>
 <main class="w" tabindex="-1"></main>
 <footer><div class="w">하토 레인 초음파 가습기 1L, 2L 사용 안내</div></footer>
 <script>{
 const $=s=>document.querySelector(s);
-const IMG={open:'open.webp',max:'max.webp',port:'port.webp',slot:'slot.webp',capo:'capo.webp',capc:'capc.webp',dir:'dir.webp',dirx:'dirx.webp',wind:'wind.webp',windx:'windx.webp'};
+const IMG={open:'open.webp',max:'max.webp',port:'port.webp',slot:'slot.webp',capo:'capo.webp',capc:'capc.webp',dir:'dir.webp',dirx:'dirx.webp',high:'high.webp',in:'in.webp',shut:'shut.webp'};
 /* 그림 */
 const C={l:'#f1e8e1',m:'#e4d8ce',d:'#d0bfb2',x:'#b8a496',w:'#bcd0ff',b:'#1f5eff',k:'#111214'};
 const svg=(t,w,h,b,c='')=>`<svg ${c?`class="${c}"`:''} viewBox="0 0 ${w} ${h}" role="img" aria-label="${t}">${b}</svg>`;
@@ -68,12 +72,12 @@ const tip=(x,y,a)=>`<path transform="translate(${x} ${y}) rotate(${a})" d="M-8-7
 const num=(x,y,n)=>`<circle cx="${x}" cy="${y}" r="10.5" fill="${C.b}" stroke="#fff" stroke-width="1.5"/><text x="${x}" y="${y+5}" text-anchor="middle" style="font-size:14px;font-weight:600;fill:#fff">${n}</text>`;
 const up='M296 246H326Q361 248 361 218V118Q361 88 330 88';
 const legend=(l,c='')=>`<ol class="lg ${c}">${l.map((t,i)=>`<li><i>${i+1}</i><span>${t}</span></li>`).join('')}</ol>`;
-const wOpen=pic('wind','캡을 열었을 때. 팬이 만든 바람이 손잡이 속을 지나 송풍구로 들어가 미스트를 분무구로 밀어냅니다',400,296,flow('M263 291V273')+flow(up+'Q316 88 306 94L240 100Q165 104 137 90Q122 80 96 58')+tip(92,54,220)+num(268,247,1)+num(361,168,2)+num(306,94,3)+num(127,73,4)).replace('height="296"','height="320"');
-const wShut=pic('windx','캡을 닫았을 때. 바람이 캡에 막혀 미스트가 수조 안에 머뭅니다',400,296,flow('M263 291V273')+flow(up+'H322')+`<circle cx="307" cy="94" r="13" fill="#111214" stroke="#fff" stroke-width="1.5"/><path d="m301.500 88.500 11 11m0-11-11 11" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>`).replace('height="296"','height="320"');
-const airway=`<div class="wd"><h4>열면, 바람이 미스트를 밀어냅니다</h4>${wOpen}${legend(['팬이 바닥에서 공기를 빨아들여 바람을 만듭니다.','바람이 손잡이 속 통로를 타고 올라갑니다.','실리콘 캡 자리의 송풍구로 들어가 미스트를 밀어냅니다.','미스트가 분무구로 뿜어져 나옵니다.'])}<h4>닫으면, 바람길이 막힙니다</h4>${wShut}<p>미스트는 만들어지지만 밀어낼 바람이 없어 수조 안에 머뭅니다. 미스트가 안 나오면 고장으로 생각하기 전에 캡부터 열어 보세요.</p></div>`;
+const film=`<figure class="film"><video muted playsinline loop preload="none" poster="poster.webp" width="1080" height="864" aria-label="하토 레인이 작동하는 원리. 물을 MAX선 이하로 담고, 실리콘 캡을 열고, 뚜껑을 닫아 켜면 진동자가 미스트를 만들고 바람이 손잡이를 지나 미스트를 밖으로 밀어내는 25초 영상"><source src="film.mp4" type="video/mp4"></video><div class="fb"><button type="button" data-v="s">소리 켜고 처음부터 보기</button><button type="button" data-v="p">멈추기</button></div><figcaption>영상 속 제품은 1L입니다.</figcaption></figure>`;
+const wShut=pic('shut','캡을 닫았을 때. 바람이 캡에 막혀 미스트가 수조 안에 머뭅니다',400,320,`<circle cx="299" cy="68" r="14" fill="#111214" stroke="#fff" stroke-width="1.5"/><path d="M293.4 62.6l11 11m0-11-11 11" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>`);
+const airway=`<div class="wd">${film}<h4>닫으면, 바람길이 막힙니다</h4>${wShut}<p>미스트는 만들어지지만 밀어낼 바람이 없어 수조 안에 머뭅니다. 미스트가 안 나오면 고장으로 생각하기 전에 캡부터 열어 보세요.</p></div>`;
 const F={
-wind:airway,capw:cO+airway,
-inside:`${pic('wind','안쪽 모습. 번호 순서대로 분무구, 뚜껑, 실리콘 캡, MAX선, 진동자, 팬, 바닥 통풍구, 손잡이 속 바람길, 배수로',400,296,[[127,76],[214,72],[283,102],[142,128],[221,216],[268,247],[262,277],[361,168],[314,273]].map((p,i)=>num(...p,i+1)).join('')).replace('height="296"','height="320"')}${legend(['분무구','뚜껑','실리콘 캡','MAX선','진동자','팬','바닥 통풍구','손잡이 속 바람길','배수로'],'two2')}`,
+wind:airway,capw:cO+`<div class="wd">${film}</div>`,
+inside:`${pic('in','안쪽 모습. 번호 순서대로 분무구, 뚜껑, 실리콘 캡, MAX선, 진동자, 팬, 바닥 통풍구, 손잡이 속 바람길',400,320,[[92, 46], [197, 44], [285, 76], [123, 113], [210, 187], [251, 223], [257, 273], [369, 155]].map((p,i)=>num(...p,i+1)).join(''))}${legend(['분무구','뚜껑','실리콘 캡','MAX선','진동자','팬','바닥 통풍구','손잡이 속 바람길'],'two2')}`,
 cap:cO,dir:dO,
 dir2:two([dO,'파란 두 곳 중 한 곳'],[dX,'그 사이는 튈 수 있어요']),
 capx:two([cC,'씻을 때는 닫기'],[cO,'다 씻으면 열기']),
@@ -82,12 +86,12 @@ pmax:pic('max','수조 안쪽 벽에 새겨진 MAX선',400,317,`<path d="M283 10
 pport:pic('port','뒤쪽 아래에 있는 전원 단자에 전용 어댑터를 꽂습니다',400,279),
 pslot:pic('slot','뚜껑 가장자리의 분무구',400,265,`<circle cx="238" cy="30" r="3.5" fill="${C.b}"/><path d="M238 30 304 20" stroke="${C.b}" stroke-width="1.5"/><text x="310" y="25" class="u" style="font-size:17px">분무구</text>`),
 pparts:pic('open','부품 이름. 분무구, 뚜껑, 수조, MAX선, 손잡이, POWER와 불빛',500,557,`<g stroke="#8c9099" stroke-width="1.5" fill="none"><path d="M334 36 262 30M428 160 468 214M150 250 64 170M308 228 400 262M396 402 446 402M232 482V540"/></g><g fill="${C.b}"><circle cx="334" cy="36" r="4"/><circle cx="428" cy="160" r="4"/><circle cx="150" cy="250" r="4"/><circle cx="308" cy="228" r="4"/><circle cx="396" cy="402" r="4"/><circle cx="232" cy="482" r="4"/></g><g style="font-size:23px"><text x="254" y="38" text-anchor="end" class="b pt">분무구</text><text x="472" y="236" class="b pt">뚜껑</text><text x="58" y="164" text-anchor="middle" class="b pt">수조</text><text x="406" y="272" class="b pt">MAX선</text><text x="452" y="410" class="b pt">손잡이</text><text x="232" y="566" text-anchor="middle" class="b pt">POWER, 불빛 3개</text></g>`,46,546).replace('546 557','546 576'),
-high:svg('바닥에서 50cm 이상 높은 곳에 놓습니다',300,190,`<g transform="translate(62 0) scale(.44)">${cut(2,96)}</g><path d="M36 75h150v7H36zM48 82h7v84h-7zM167 82h7v84h-7z" fill="#cfd1d6"/><path d="M16 167h270" stroke="${C.k}" stroke-width="1.5"/><path d="M206 79v84M201 79h10M201 163h10" stroke="${C.b}" stroke-width="1.5"/><text x="220" y="118" class="u">50cm</text><text x="220" y="137" class="u">이상</text>`)};
+high:pic('high','바닥에서 50cm 이상 높은 테이블 위에 놓은 모습',400,320,`<path d="M94.2 107.5V295.4M88.2 107.5h12M88.2 295.4h12" stroke="${C.b}" stroke-width="2.2"/><rect x="48.2" y="186.4" width="92" height="30" rx="4" fill="${C.b}"/><text x="94.2" y="207.4" text-anchor="middle" style="font-size:17px;font-weight:600;fill:#fff">50cm 이상</text>`)};
 /* 질문. c: 묶음, t: 제목, k: 검색어, l: 한 줄 답, s: 순서, w: 설명, f: 그림, x: 멈춤 안내, e: 구매처 문의 */
 const CT=['미스트·물','전원·불빛','소리·냄새','얼룩·부품','사용 상식'];
 const burn='그을음, 타는 냄새, 심한 발열이 있으면 코드를 뽑고 사용을 멈춘 뒤, 구매하신 곳에 문의해 주세요.';
 const Q=[
-{i:'mist',c:0,t:'미스트가 안 나오거나 약해요',k:'미스트안나와요 분무안돼요 안나와요 분무 안됨 안나와 가습 안돼 안개 연기 수증기 약함 적음 작동안됨',l:'아래 네 가지만 확인해 주셔도 바로 해결되는 경우가 많아요.',f:'cap',s:['수조 안쪽 실리콘 캡을 활짝 열어 주세요.','평평하고 단단한 곳에 놓아 주세요. 수건, 천, 쿠션 위에서는 바닥 통풍구가 막힙니다.','물은 MAX선 이하로 채워 주세요.','물은 매일 새 물로 갈아 주세요. 하루 지난 물은 표면에 얇은 막이 생겨 미스트가 잘 만들어지지 않을 수 있습니다.'],w:'너무 차가운 물도 미스트가 약해질 수 있으니 상온의 물을 써 주세요.',go:['why','실리콘 캡을 왜 열어야 하는지 그림으로 보기'],e:1},
+{i:'mist',c:0,t:'미스트가 안 나오거나 약해요',k:'미스트안나와요 분무안돼요 안나와요 분무 안됨 안나와 가습 안돼 안개 연기 수증기 약함 적음 작동안됨',l:'아래 네 가지만 확인해 주셔도 바로 해결되는 경우가 많아요.',f:'cap',s:['수조 안쪽 실리콘 캡을 활짝 열어 주세요.','평평하고 단단한 곳에 놓아 주세요. 수건, 천, 쿠션 위에서는 바닥 통풍구가 막힙니다.','물은 MAX선 이하로 채워 주세요.','물은 매일 새 물로 갈아 주세요. 하루 지난 물은 표면에 얇은 막이 생겨 미스트가 잘 만들어지지 않을 수 있습니다.'],w:'너무 차가운 물도 미스트가 약해질 수 있으니 상온의 물을 써 주세요.',go:['why','실리콘 캡을 왜 열어야 하는지 영상으로 보기'],e:1},
 {i:'why',c:0,t:'실리콘 캡은 왜 열어야 하나요?',k:'운무 마개 고무 바람 송풍구 팬 원리 구조 닫으면 열면 손잡이 구멍 이유',l:'캡이 막고 있는 구멍이 바람이 들어오는 송풍구이기 때문입니다.',f:'wind',w:'씻거나 물을 채워 옮길 때만 닫고, 켜기 전에는 꼭 열어 주세요.'},
 {i:'splash',c:0,t:'물이 튀거나 뚜껑 위에 고여요',k:'물튀어요 물튐 물방울 흥건 분무구 방향 위치',l:'분무구를 손잡이 쪽이나 그 맞은편, 두 곳 중 한 곳에 맞춰 주세요.',f:'dir2',s:['뚜껑을 돌려 분무구를 그림의 파란 두 곳 중 한 곳에 맞춰 주세요. 그 사이에 두면 물을 튕기는 진동자와 가까워져 물이 튈 수 있습니다.','물은 MAX선 이하로 채워 주세요.','수조 안쪽 실리콘 캡을 활짝 열어 주세요.'],e:1},
 {i:'leak',c:0,t:'제품 아래나 손잡이로 물이 새요',k:'물새요 누수 물샘 샌다 흘러 떨어져 고여 손잡이 물 바닥',l:'대부분 사용 방법이나 제품 구조 때문이며, 아래 방법으로 막을 수 있습니다.',f:'caps',s:['분무구를 손잡이 쪽이나 그 맞은편에 맞춰 주세요.','씻거나 물을 채워 옮길 때는 실리콘 캡을 닫고, 켤 때는 활짝 열어 주세요.','물은 MAX선 이하로 채우고 평평한 곳에 놓아 주세요.'],w:'손잡이 아래로 떨어지는 물방울은 안으로 들어간 물이 전자 부품에 닿지 않게 밖으로 빼내는 배수 구조입니다. 가끔 샌다면 사용 방법 때문일 가능성이 높고, 쓸 때마다 샌다면 제품 확인이 필요합니다.',e:1},
@@ -125,7 +129,7 @@ const START=[['50cm 이상 높은 곳에 놓아 주세요','평평하고 단단�
 ['뚜껑을 열고 물을 채워 주세요','분무구에 손가락을 넣어 가볍게 들어 올리면 열립니다. 상온의 깨끗한 물을 MAX선 이하로 채워 주세요. 물을 채워 옮길 때는 실리콘 캡을 닫아 주세요.','pmax'],
 ['실리콘 캡을 활짝 열어 주세요','수조 안쪽, 손잡이 쪽 벽에 있습니다. 닫혀 있으면 바람길이 막혀 미스트가 나오지 않습니다.','capw'],
 ['뚜껑을 닫고 분무구를 맞춰 주세요','손잡이 쪽이나 그 맞은편, 두 곳 중 원하는 방향에 맞추면 됩니다.','dir2'],
-['전용 어댑터를 꽂고 POWER를 눌러 주세요','단자에 물기가 없는지 확인하고 꽂아 주세요. 누를 때마다 1단계, 2단계, 3단계로 바뀝니다.','pport']];
+['전용 어댑터를 꽂고 POWER를 눌러 주세요','단자에 물기가 없는지 확인하고 꽂아 주세요. 누를 때마다 1단계, 2단계, 3단계로 바뀝니다.</p><p class="must">꼭 함께 드린 전용 어댑터를 써 주세요. 다른 어댑터는 출력이 달라 정상 작동하지 않을 수 있습니다.','pport']];
 const CLEAN=[['코드를 먼저 뽑아 주세요','남은 물은 버려 주세요.'],
 ['실리콘 캡을 닫아 주세요','캡을 열어 둔 채 씻으면 손잡이 안쪽으로 물이 들어가 고장 날 수 있습니다.','capx'],
 ['상온의 물로 수조 안쪽을 헹궈 주세요','뒤쪽 전원 단자와 바닥 통풍구에는 물이 닿지 않게 해 주세요. 바닥의 진동자는 면봉이나 부드러운 솔로 가볍게 닦아 주세요.'],
@@ -143,7 +147,7 @@ const search=t=>{const b=[...new Set(t.trim().split(/\s+/).flatMap(bi).filter(Bo
 const list=open=>{const t=term.trim(),l=t?search(t):Q.filter(q=>q.c===cat);$('.qa').classList.toggle('s',!!t);$('.cat').hidden=!!t;$('#qh').textContent=t?(l.length?`찾은 답 ${l.length}개`:'맞는 답을 찾지 못했습니다'):'궁금한 점';$('#ls').innerHTML=l.map(q=>item(q,q.i===open||(!!t&&l.length===1))).join('')||'<p class="none">"물이 새요", "소리", "세척"처럼 짧게 적어 보세요.</p>';document.querySelectorAll('.cat button').forEach((b,i)=>{b.className=i===cat?'on':'';b.setAttribute('aria-pressed',i===cat)});$('#clr').hidden=!t;document.querySelectorAll('.hd').forEach(e=>e.hidden=!!t)};
 const sq=f=>f.replace('<svg','<svg preserveAspectRatio="xMidYMin slice" style="aspect-ratio:5/4"');
 const V={
-home:()=>`<div class="hero hd"><div><h1>하토 레인<br>사용 안내</h1><p class="sub">궁금한 점을 바로 찾아보세요.</p></div><img src="hero.webp" alt="베이지색 하토 레인 가습기"></div>
+home:()=>`<div class="hero hd"><div><h1>하토 레인<br>사용 안내</h1><p class="sub">궁금한 점을 바로 찾아보세요.</p><a class="see" href="#why"><svg width="13" height="14" viewBox="0 0 13 14" aria-hidden="true"><path d="M1 1v12l11-6z" fill="currentColor"/></svg>작동 영상 25초</a></div><img src="hero.webp" alt="베이지색 하토 레인 가습기"></div>
 <div class="find" id="fd"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#111214" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="m13 13 5 5"/></svg><input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="예: 미스트가 안 나와요" aria-label="궁금한 점 검색"><button id="clr" aria-label="지우기" hidden><svg style="position:static" width="16" height="16" viewBox="0 0 16 16" stroke="#111214" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13"/></svg></button></div>
 <div class="often hd" aria-label="자주 찾는 질문">${[['mist','미스트가 안 나와요'],['splash','물이 튀어요'],['leak','물이 새요'],['noise','소리가 나요'],['power','안 켜져요']].map(([i,t])=>`<a href="#${i}">${t}</a>`).join('')}</div>
 <div class="go hd"><a href="#start"><b>처음 쓰기</b><span>다섯 단계로 준비 끝</span></a><a href="#clean"><b>세척하기</b><span>물로 헹구면 됩니다</span></a></div>
@@ -163,5 +167,15 @@ addEventListener('hashchange',()=>route());
 document.addEventListener('click',e=>{const c=e.target.closest('[data-c]'),a=e.target.closest('a[href^="#"]');if(c){cat=+c.dataset.c;list()}else if(e.target.closest('#clr')){term='';$('#q').value='';list();$('#q').focus()}else if(a){if(a.hash==='#home')term='';if(a.hash===location.hash||(a.hash==='#home'&&!location.hash)){e.preventDefault();route()}}});
 document.addEventListener('input',e=>{if(e.target.id==='q'){const was=!!term.trim();term=e.target.value;list();if(!was&&term.trim())scrollTo(0,0)}});
 document.addEventListener('keydown',e=>{if(e.target.id==='q'&&e.key==='Enter'){e.target.blur();const d=$('#ls details');if(d)d.open=true}});
-route(1);
+/* 영상: 화면에 보일 때만 소리 없이 재생 */
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,held=new WeakSet();
+const bt=v=>{const [a,b]=v.closest('.film').querySelectorAll('button');a.textContent=v.muted?'소리 켜고 처음부터 보기':'소리 끄기';b.textContent=v.paused?'이어 보기':'멈추기'};
+const go=v=>v.play().catch(()=>{}).then(()=>bt(v));
+const io=new IntersectionObserver(es=>es.forEach(({target:v,isIntersecting:n})=>{if(!n){if(!v.paused)v.pause()}else if(!held.has(v)&&!calm)go(v)}),{threshold:.35});
+const wire=()=>document.querySelectorAll('video:not([data-w])').forEach(v=>{v.dataset.w=1;for(const e of['play','pause','volumechange'])v.addEventListener(e,()=>bt(v));v.muted=true;if(calm)bt(v);io.observe(v)});
+new MutationObserver(wire).observe($('main'),{childList:true,subtree:true});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-v]'),v=b?b.closest('.film').querySelector('video'):e.target.closest('.film video');if(!v)return;
+ if(b&&b.dataset.v==='s'){if(v.muted){v.muted=false;v.currentTime=0;held.delete(v);go(v)}else v.muted=true}
+ else if(v.paused){held.delete(v);go(v)}else{held.add(v);v.pause()}});
+route(1);wire();
 }</script></body></html>
