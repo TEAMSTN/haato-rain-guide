@@ -74,14 +74,14 @@ const tip=(x,y,a)=>`<path transform="translate(${x} ${y}) rotate(${a})" d="M-8-7
 const num=(x,y,n)=>`<circle cx="${x}" cy="${y}" r="10.5" fill="${C.b}" stroke="#fff" stroke-width="1.5"/><text x="${x}" y="${y+5}" text-anchor="middle" style="font-size:14px;font-weight:600;fill:#fff">${n}</text>`;
 const up='M296 246H326Q361 248 361 218V118Q361 88 330 88';
 const legend=(l,c='')=>`<ol class="lg ${c}">${l.map((t,i)=>`<li><i>${i+1}</i><span>${t}</span></li>`).join('')}</ol>`;
-const reel=(f,p,l,c)=>`<figure class="film"><video muted playsinline loop preload="none" poster="${p}" width="1080" height="864" aria-label="${l}"><source src="${f}" type="video/mp4"></video><div class="fb"><button type="button" data-v="s">소리 켜고 처음부터 보기</button><button type="button" data-v="p">멈추기</button></div><figcaption>${c}</figcaption></figure>`;
+const reel=(f,p,l,c)=>`<figure class="film"><video muted playsinline loop preload="none" poster="${p}" width="1080" height="864" aria-label="${l}"><source src="${f}" type="video/mp4"></video><div class="fb"><button type="button" data-v="s">처음부터 보기</button><button type="button" data-v="p">멈추기</button></div><figcaption>${c}</figcaption></figure>`;
 const film=reel('film.mp4','poster.webp','하토 레인이 작동하는 원리. 물을 MAX선 이하로 담고, 실리콘 캡을 열고, 뚜껑을 닫아 켜면 진동자가 미스트를 만들고 바람이 손잡이를 지나 미스트를 밖으로 밀어내는 25초 영상','영상 속 제품은 1L입니다.');
 const grip=reel('grip.mp4','grip.webp','손잡이를 빼고 끼우는 31초 영상. 윗부분을 누르며 바깥으로 당겨 빼고, 위아래 고리와 자석, 바람이 지나는 길을 보여준 뒤, 아래쪽 고리부터 끼우고 위쪽을 밀어 장착합니다','영상 속 제품은 1L입니다.');
 const wShut=pic('shut','캡을 닫았을 때. 바람이 캡에 막혀 미스트가 수조 안에 머뭅니다',400,320,`<circle cx="299" cy="68" r="14" fill="#111214" stroke="#fff" stroke-width="1.5"/><path d="M293.4 62.6l11 11m0-11-11 11" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>`);
 const airway=`<div class="wd">${film}<h4>닫으면, 바람길이 막힙니다</h4>${wShut}<p>미스트는 만들어지지만 밀어낼 바람이 없어 수조 안에 머뭅니다. 미스트가 안 나오면 고장으로 생각하기 전에 캡부터 열어 보세요.</p></div>`;
 const F={
 wind:airway,capw:cO+`<div class="wd">${film}</div>`,
-inside:`${pic('in','안쪽 모습. 번호 순서대로 분무구, 뚜껑, 실리콘 캡, MAX선, 진동자, 팬, 바닥 통풍구, 손잡이 속 바람길',400,320,[[92, 46], [197, 44], [285, 76], [123, 113], [210, 187], [251, 223], [257, 273], [369, 155]].map((p,i)=>num(...p,i+1)).join(''))}${legend(['분무구','뚜껑','실리콘 캡','MAX선','진동자','팬','바닥 통풍구','손잡이 속 바람길'],'two2')}`,
+inside:`${pic('in','안쪽 모습. 번호 순서대로 분무구, 뚜껑, 실리콘 캡, MAX선, 진동자, 팬, 바닥 통풍구, 손잡이 속 바람길',400,320,[[92, 46], [197, 44], [285, 76], [123, 113], [210, 201], [251, 223], [257, 273], [369, 155]].map((p,i)=>num(...p,i+1)).join(''))}${legend(['분무구','뚜껑','실리콘 캡','MAX선','진동자','팬','바닥 통풍구','손잡이 속 바람길'],'two2')}`,
 cap:cO,dir:dO,grip:`<div class="wd">${grip}</div>`,
 dir2:two([dO,'파란 두 곳 중 한 곳'],[dX,'그 사이는 튈 수 있어요']),
 capx:two([cC,'씻을 때는 닫기'],[cO,'다 씻으면 열기']),
@@ -174,13 +174,13 @@ document.addEventListener('input',e=>{if(e.target.id==='q'){const was=!!term.tri
 document.addEventListener('keydown',e=>{if(e.target.id==='q'&&e.key==='Enter'){e.target.blur();const d=$('#ls details');if(d)d.open=true}});
 /* 영상: 화면에 보일 때만 소리 없이 재생 */
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,held=new WeakSet();
-const bt=v=>{const [a,b]=v.closest('.film').querySelectorAll('button');a.textContent=v.muted?'소리 켜고 처음부터 보기':'소리 끄기';b.textContent=v.paused?'이어 보기':'멈추기'};
+const bt=v=>{const [,b]=v.closest('.film').querySelectorAll('button');b.textContent=v.paused?'이어 보기':'멈추기'};
 const go=v=>v.play().catch(()=>{}).then(()=>bt(v));
 const io=new IntersectionObserver(es=>es.forEach(({target:v,isIntersecting:n})=>{if(!n){if(!v.paused)v.pause()}else if(!held.has(v)&&!calm)go(v)}),{threshold:.35});
-const wire=()=>document.querySelectorAll('video:not([data-w])').forEach(v=>{v.dataset.w=1;for(const e of['play','pause','volumechange'])v.addEventListener(e,()=>bt(v));v.muted=true;if(calm)bt(v);io.observe(v)});
+const wire=()=>document.querySelectorAll('video:not([data-w])').forEach(v=>{v.dataset.w=1;for(const e of['play','pause'])v.addEventListener(e,()=>bt(v));v.muted=true;if(calm)bt(v);io.observe(v)});
 new MutationObserver(wire).observe($('main'),{childList:true,subtree:true});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-v]'),v=b?b.closest('.film').querySelector('video'):e.target.closest('.film video');if(!v)return;
- if(b&&b.dataset.v==='s'){if(v.muted){v.muted=false;v.currentTime=0;held.delete(v);go(v)}else v.muted=true}
+ if(b&&b.dataset.v==='s'){v.currentTime=0;held.delete(v);go(v)}
  else if(v.paused){held.delete(v);go(v)}else{held.add(v);v.pause()}});
 route(1);wire();
 }</script></body></html>
